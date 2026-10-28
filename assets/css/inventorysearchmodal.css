@@ -1,0 +1,763 @@
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin:0; 
+    background:#f8f9fa; 
+    color:#2b2b2b; 
+}
+h2 { 
+    margin:20px 0; 
+    border-bottom:2px solid #e0e0e0; 
+    padding-bottom:10px; 
+    }
+input, select, button { 
+    padding:8px 12px; 
+    border:1px solid #ddd; 
+    border-radius:6px; 
+    font-size:14px; }
+button { cursor:pointer; 
+    transition:all 0.2s ease; }
+button:hover { 
+    opacity:0.9; 
+}
+
+.filter-container{
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    margin-left:8%;
+    gap:2rem;
+    margin-top: 4%;
+    
+}
+/* Modal */.modal { 
+    display: none; 
+    position: fixed; 
+    z-index: 9999; 
+    left: 0; 
+    top: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(3px); /* blur background */
+}
+
+/* Main modal box */
+.modal-contentss { 
+    background: #fff; 
+    margin: 2% auto; 
+    padding: 20px; 
+    border-radius: 20px;
+    max-width: 500px; 
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2); 
+    position: relative;
+       top: 2rem;
+}
+
+/* Another modal variant */
+.modal-contents { 
+    top: 2rem; /* relative to modal container */
+    background: #fff; 
+    margin: 2% auto; /* push closer to top */
+    padding: 20px; 
+    border-radius: 10px;
+    max-width: 400px; 
+    max-height: 200px; 
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2); 
+    position: relative; 
+}
+
+/* Modal Header */
+.modal-header {
+    background: #000;
+    color: #fff;
+    padding: 12px 16px;
+    margin: -20px -20px 15px -20px; /* edge-to-edge */
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-header h3{
+    text-align: center;
+}
+
+
+
+
+  
+
+    
+
+.close { 
+    position:absolute; 
+    right:15px; top:10px; 
+    font-size:24px; 
+    font-weight:bold; 
+    cursor:pointer; 
+    color: white;
+}
+
+
+
+.container {
+    width: 100%;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #000; /* Black text for header */
+}
+
+/* Table Wrapper for Overflow */
+.table-wrapper {
+    overflow-x: auto;
+    margin: 2%;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
+/* Table Styles (Incorporating Your Theme) */
+.inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px; /* Adjust this value for more/less rounding (e.g., 5px for subtle, 20px for more rounded) */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden; /* Important: This ensures the border-radius clips the content inside */
+}
+
+.inventory-table th,
+.inventory-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+    justify-items: center;
+    color: #000; /* Black text for all cells */
+     text-transform: uppercase;
+}
+
+.inventory-table td {
+    text-align: center;
+}
+
+.inventory-table th {
+    background: #2b2b2b;
+    color: #ffffff; /* White text for headers only */
+    text-align: center;
+}
+
+/* Row Hover Effect */
+
+
+/* Product Details - Smaller Font */
+.product-details {
+    font-size: 0.8em; 
+    text-align: center;
+    
+}
+
+.product-details ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+}
+
+.product-details li {
+    margin-bottom: 4px;
+    line-height: 1.4;
+    color: #000;
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 600;
+
+    
+}
+
+.product-details strong {
+    font-weight: bold;
+    color: #000; 
+    font-size: 0.8rem;
+}
+
+
+.price,
+.cost,
+.quantity,
+.category {
+    color: #000; 
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+
+.actions {
+    text-align: center;
+    
+}
+
+.editBtn,
+.deleteBtn {
+    padding: 8px 12px;
+    margin: 0 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    color: #000; 
+    background: transparent; 
+    font-size: 1rem;
+    border:1px solid rgb(202, 176, 176);
+}
+
+
+.editBtn:hover {
+    background-color: #ccc;
+    transform: translateY(-1px);
+}
+
+.submitBtn{
+    color:white;
+    background: black;
+    width: 100%;
+}
+
+
+.deleteBtn:hover {
+    background-color: #ccc;
+    transform: translateY(-1px);
+}
+
+.editBtn:focus,
+.deleteBtn:focus {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+}
+
+/* No Data Row */
+.no-data {
+    text-align: center;
+    font-style: italic;
+    color: #000; /* Black text */
+}
+
+
+
+
+/* Inventory Controls Container */
+.inventory-controls {
+    background: white;
+    margin: 20px;
+    border-radius: 10px;
+}
+
+/* Flex Row for Controls */
+.controls-row {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap; /* Wraps on smaller screens */
+}
+
+/* Search Input - Flexible with flex: 1 */
+.search-input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    flex: 1; /* Makes it expand to fill available space */
+    min-width: 200px; /* Minimum width to prevent it from shrinking too much */
+}
+
+/* Export Button */
+.export-btn {
+    padding: 10px 15px;
+    text-decoration: none;
+    background: #2b2b2b;
+    color: white;
+    border-radius: 5px;
+    display: inline-block; /* Ensures it behaves like a button */
+}
+
+/* Category Select */
+.category-select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Add Category Button */
+.add-category-btn {
+    padding: 10px 15px;
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Button Hover Effects (Optional) */
+.btn:hover {
+    opacity: 0.9;
+}
+
+.critical-row {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    background-color: #e11d48; /* Modern Crimson Red */
+    border-radius: 50px;       /* Pill shape */
+    box-shadow: 0 2px 4px rgba(225, 29, 72, 0.2);
+    border: 1px solid #be123c;
+    animation: pulse-red 2s infinite; /* Optional: subtle attention grabber */
+}
+
+@keyframes pulse-red {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+
+
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .controls-row {
+        flex-direction: column; /* Stack vertically on small screens */
+        align-items: stretch; /* Full width for elements */
+    }
+    
+    .search-input {
+        flex: none; /* Remove flex on small screens for better control */
+        width: 100%;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .inventory-table {
+        font-size: 0.9em;
+    }
+    
+    .inventory-table th,
+    .inventory-table td {
+        padding: 8px 10px;
+    }
+    
+    .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .editBtn,
+    .deleteBtn {
+        width: 100%;
+    }
+}
+
+/* Buttons */
+.btn {
+    padding:8px 12px; 
+    border-radius:6px; 
+    border:1px solid #ddd; 
+    background:#fff; 
+    margin-right:5px; 
+}
+.btn-secondary{
+    padding:13px; 
+}
+.btn-primary, .btn-secondary { 
+    background:#2b2b2b; 
+    color:#fff; border:none; }
+.btn-primary:hover { 
+    background:#1a1a1a; }
+.btn-danger { 
+    background:#c0392b; 
+    color:#fff; border:none; }
+.btn-danger:hover { 
+    background:#a52820;
+ }
+
+/* Pagination */
+.pagination { display:flex; justify-content:center; gap:5px; margin-top:20px; padding: 10px;}
+.page-btn { padding:6px 10px; border:1px solid #ddd; border-radius:6px; cursor:pointer; }
+.page-btn.active { background:#2b2b2b; color:#fff; border:none; }
+
+#editOverlay {
+    display: none; 
+    position: fixed;        /* change absolute → fixed */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;           /* change 105% → 100% */
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    overflow-y: auto;
+
+    display: flex;          /* center the form */
+    justify-content: center;
+    align-items: center;
+
+    /* add blur */
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+
+/* Modal form container */
+#editOverlay form.inlineEditForm {
+    background: #fff;
+    margin: 0 auto;
+    padding: 25px 25px;
+    border-radius: 12px;
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-family: Arial, sans-serif;
+}
+
+/* Form title */
+#editOverlay form.inlineEditForm h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    color: #333;
+}
+
+/* Labels */
+#editOverlay form.inlineEditForm label {
+    font-size: 14px;
+    color: #555;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Inputs */
+#editOverlay form.inlineEditForm input,
+#editOverlay form.inlineEditForm select {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: all 0.2s ease-in-out;
+}
+
+#editOverlay form.inlineEditForm input:focus,
+#editOverlay form.inlineEditForm select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Buttons */
+#editOverlay form.inlineEditForm button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Submit button */
+#editOverlay form.inlineEditForm button[type="submit"] {
+    background-color: #007bff;
+    color: #fff;
+}
+
+#editOverlay form.inlineEditForm button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* Cancel button */
+#editOverlay form.inlineEditForm .cancelEdit {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+#editOverlay form.inlineEditForm .cancelEdit:hover {
+    background-color: #bdbdbd;
+}
+
+/* Container for two inputs */
+.form-row {
+    display: flex;
+    gap: 15px; /* Space between columns */
+    margin-bottom: 10px; /* Space between rows */
+}
+
+/* Make each label/input pair take up equal space */
+.form-row label {
+    flex: 1;
+    display: flex;
+    flex-direction: column; /* Stack label text over input */
+    font-size: 0.9rem;
+}
+
+/* Ensure inputs fill their container */
+.form-row input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    box-sizing: border-box;
+}
+
+/* Action buttons at the bottom */
+.form-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.form-actions button {
+    flex: 1; /* makes buttons share the width equally */
+}
+
+/* Ensure the modal content has enough width */
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    width: 50%; /* Adjust as needed */
+    border-radius: 8px;
+}
+
+/* Style the table for visibility */
+.category-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.category-table th, .category-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.category-table th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #e0e0e0;
+}
+
+.qty-btn:hover {
+    background-color: #ccc;
+}
+
+.qty-value {
+    min-width: 32px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    #editOverlay form.inlineEditForm {
+        width: 95%;
+        padding: 20px;
+    }
+
+    #editOverlay form.inlineEditForm h3 {
+        font-size: 20px;
+    }
+
+    #editOverlay form.inlineEditForm input,
+    #editOverlay form.inlineEditForm select {
+        font-size: 13px;
+    }
+
+    #editOverlay form.inlineEditForm button {
+        font-size: 13px;
+    }
+}
+
+
+/* Shared modal styling */
+
+/* Overlay for blur background */
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5); /* semi-transparent dark */
+    backdrop-filter: blur(4px); /* blur effect */
+}
+
+/* Modal contents for Add Category */
+#categoryModal .modal-contents {
+    position: absolute;
+    top: 50px; /* adjust vertical position */
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    width: 350px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 1001;
+}
+
+/* Modal contents for Category List */
+#categoryListModal .category-modal-content {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    width: 450px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    z-index: 1001;
+}
+
+/* Close button styling */
+.modal .close,
+.modal .close-category-list {
+    cursor: pointer;
+    float: right;
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+}
+
+.modal .close:hover,
+.modal .close-category-list:hover {
+    color: #000;
+}
+
+/* Modal header */
+.modal-header h3 {
+    margin: 0;
+    text-align: center;
+}
+
+/* Forms inside modals */
+#categoryForm input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+#categoryForm button {
+    margin-top: 10px;
+    width: 100%;
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#categoryForm button:hover {
+    background-color: #333;
+}
+
+/* Category table inside list modal */
+.category-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.category-table th,
+.category-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.category-table th {
+    background-color: #f4f4f4;
+}
+
+/* Delete buttons inside table */
+.deleteBtn {
+    padding: 6px 12px;
+    background-color: #e74c3c; /* soft red */
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.deleteBtn:hover {
+    background-color: darkred;
+}
+
+/* Toast message styling */
+#toast {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: black;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    z-index: 2000;
+}
